@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubhadeepAI</title>
+<style>
+body{margin:0;font-family:Arial;background:#0d1117;color:white;display:flex;flex-direction:column;height:100vh}
+h1{text-align:center;color:#58a6ff}
+#chat{flex:1;overflow-y:auto;padding:15px}
+.msg{padding:10px 14px;margin:8px 0;border-radius:15px;max-width:75%;width:fit-content}
+.me{background:#238636;margin-left:auto}
+.ai{background:#21262d}
+#box{display:flex;padding:10px;gap:8px}
+input{flex:1;padding:12px;border-radius:20px;border:none;font-size:16px}
+button{padding:12px 20px;border:none;border-radius:20px;background:#238636;color:white;font-size:16px}
+</style>
+</head>
+<body>
+<h1>🤖 SubhadeepAI</h1>
+<div id="chat"><div class="msg ai">Hello! Ami SubhadeepAI. Amake kichu jigges koro.</div></div>
+<div id="box">
+<input id="text" placeholder="Message likho...">
+<button onclick="send()">Send</button>
+</div>
+<script>
+function send(){
+  let t=document.getElementById('text');
+  if(t.value=='')return;
+  let c=document.getElementById('chat');
+  c.innerHTML+='<div class="msg me">'+t.value+'</div>';
+  c.innerHTML+='<div class="msg ai">Ami ekhono sikhchi, khub siggir uttor debo!</div>';
+  t.value='';c.scrollTop=c.scrollHeight;
+}
+</script>
+</body>
+</html>
