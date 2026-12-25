@@ -17,18 +17,31 @@ button{padding:12px 20px;border:none;border-radius:20px;background:#238636;color
 </head>
 <body>
 <h1>🤖 SubhadeepAI</h1>
-<div id="chat"><div class="msg ai">Hello! Ami SubhadeepAI. Amake kichu jigges koro.</div></div>
+<div id="chat"><div class="msg ai">Hello! I am SubhadeepAI. Ask me about Subhadeep.</div></div>
 <div id="box">
-<input id="text" placeholder="Message likho...">
+<input id="text" placeholder="Type your message...">
 <button onclick="send()">Send</button>
 </div>
 <script>
+function reply(q){
+  q=q.toLowerCase();
+  if(q.includes('hello')||q.includes('hi')) return 'Hello! How can I help you?';
+  if(q.includes('who made')||q.includes('creator')||q.includes('made you')) return 'Subhadeep Bera made me. He is my creator.';
+  if(q.includes('who is subhadeep')||q.includes('about subhadeep')||q.includes('subhadeep')) return 'Subhadeep Bera is a student and a beginner web developer from Diamond Harbor, West Bengal, India. He is learning HTML, CSS, JavaScript and Python.';
+  if(q.includes('where')) return 'Subhadeep lives in SABANG, West Bengal, India.';
+  if(q.includes('skill')||q.includes('know')) return 'Subhadeep knows HTML, CSS, JavaScript and Python. He is learning more every day.';
+  if(q.includes('github')) return 'His GitHub is github.com/subhadeepbera200-debug';
+  if(q.includes('project')) return 'His first project is me, SubhadeepAI!';
+  if(q.includes('who are you')||q.includes('your name')) return 'I am SubhadeepAI, the personal AI of Subhadeep Bera.';
+  if(q.includes('bye')) return 'Bye! Come back again.';
+  return 'I do not know that yet. Ask me about Subhadeep.';
+}
 function send(){
   let t=document.getElementById('text');
   if(t.value=='')return;
   let c=document.getElementById('chat');
   c.innerHTML+='<div class="msg me">'+t.value+'</div>';
-  c.innerHTML+='<div class="msg ai">Ami ekhono sikhchi, khub siggir uttor debo!</div>';
+  c.innerHTML+='<div class="msg ai">'+reply(t.value)+'</div>';
   t.value='';c.scrollTop=c.scrollHeight;
 }
 </script>
